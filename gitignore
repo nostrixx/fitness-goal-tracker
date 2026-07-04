@@ -1,0 +1,27 @@
+# --- Build & IDE ---
+target/
+*.class
+*.jar
+*.war
+.mvn/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# --- OS ---
+.DS_Store
+
+# =====================================================================
+# Issue 3 files (Goals, Workouts & Nutrition APIs) — Sprint 1, Milestone 1
+# Delete or comment out this block once Issue 1 & 2 are committed/closed
+# and you're ready to push Issue 3.
+# =====================================================================
+src/main/java/com/examly/springapp/service/FitnessGoalService.java
+src/main/java/com/examly/springapp/controller/FitnessGoalController.java
+src/main/java/com/examly/springapp/service/WorkoutService.java
+src/main/java/com/examly/springapp/controller/WorkoutController.java
+src/main/java/com/examly/springapp/service/NutritionService.java
+src/main/java/com/examly/springapp/controller/NutritionController.java

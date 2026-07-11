@@ -1,6 +1,8 @@
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 @Entity
@@ -19,11 +21,13 @@ public class NutritionEntry {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @NotBlank(message = "Food item is required")
     @Column(name = "food_item", nullable = false)
     private String foodItem;
 
     private Double quantity;
 
+    @NotNull(message = "Calories is required")
     @Column(nullable = false)
     private Integer calories;
 
@@ -34,6 +38,7 @@ public class NutritionEntry {
     @Column(name = "meal_type")
     private MealType mealType;
 
+    @NotNull(message = "Date is required")
     @Column(nullable = false)
     private LocalDate date;
 

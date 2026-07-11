@@ -1,11 +1,21 @@
 package com.examly.springapp.controller;
 
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.examly.springapp.model.FitnessGoal;
 import com.examly.springapp.service.FitnessGoalService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/goals")
@@ -23,30 +33,18 @@ public class FitnessGoalController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createGoal(@RequestBody FitnessGoal goal) {
-        try {
-            return ResponseEntity.ok(fitnessGoalService.createGoal(goal));
-        } catch (IllegalArgumentException | IllegalStateException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<FitnessGoal> createGoal(@Valid @RequestBody FitnessGoal goal) {
+        return ResponseEntity.ok(fitnessGoalService.createGoal(goal));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateGoal(@PathVariable Long id, @RequestBody FitnessGoal goal) {
-        try {
-            return ResponseEntity.ok(fitnessGoalService.updateGoal(id, goal));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<FitnessGoal> updateGoal(@PathVariable Long id, @RequestBody FitnessGoal goal) {
+        return ResponseEntity.ok(fitnessGoalService.updateGoal(id, goal));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteGoal(@PathVariable Long id) {
-        try {
-            fitnessGoalService.deleteGoal(id);
-            return ResponseEntity.ok("Goal deleted successfully");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<String> deleteGoal(@PathVariable Long id) {
+        fitnessGoalService.deleteGoal(id);
+        return ResponseEntity.ok("Goal deleted successfully");
     }
 }

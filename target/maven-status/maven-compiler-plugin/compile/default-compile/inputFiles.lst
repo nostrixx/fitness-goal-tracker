@@ -1,10 +1,15 @@
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\CorsConfig.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\GlobalExceptionHandler.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\JwtAuthFilter.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\JwtUtil.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\OpenApiConfig.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\configuration\SecurityConfig.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\AuthController.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\FitnessGoalController.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\NotificationController.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\NutritionController.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\ProgressTrackingController.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\SocialConnectionController.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\controller\WorkoutController.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\model\AuthResponse.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\model\Exercise.java
@@ -32,6 +37,9 @@ D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\re
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\repository\WorkoutRepository.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\AuthService.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\FitnessGoalService.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\NotificationService.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\NutritionService.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\ProgressTrackingService.java
+D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\SocialConnectionService.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\service\WorkoutService.java
 D:\College\Sem 5\App Dev\project\springapp\src\main\java\com\examly\springapp\SpringappApplication.java

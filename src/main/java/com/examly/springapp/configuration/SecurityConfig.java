@@ -38,6 +38,14 @@ public class SecurityConfig {
                 // Public endpoints
                 .requestMatchers("/api/auth/**").permitAll()
 
+                // Swagger / OpenAPI docs — publicly viewable, but calling protected
+                // endpoints from within the UI still requires a real token
+                .requestMatchers(
+                    "/v3/api-docs/**",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html"
+                ).permitAll()
+
                 // Admin-only (Appendix A: System Administration, User Management)
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
 

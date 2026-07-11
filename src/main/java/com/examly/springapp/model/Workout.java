@@ -1,6 +1,8 @@
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +19,7 @@ public class Workout {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @NotBlank(message = "Workout name is required")
     @Column(name = "workout_name", nullable = false)
     private String workoutName;
 
@@ -26,6 +29,7 @@ public class Workout {
     @Column(name = "calories_burned")
     private Integer caloriesBurned;
 
+    @NotNull(message = "Workout date is required")
     @Column(nullable = false)
     private LocalDate date;
 

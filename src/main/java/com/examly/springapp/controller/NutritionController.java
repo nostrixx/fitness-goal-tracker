@@ -1,13 +1,23 @@
 package com.examly.springapp.controller;
 
-import com.examly.springapp.model.NutritionEntry;
-import com.examly.springapp.service.NutritionService;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.time.LocalDate;
 import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.examly.springapp.model.NutritionEntry;
+import com.examly.springapp.service.NutritionService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/nutrition")
@@ -39,30 +49,18 @@ public class NutritionController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createEntry(@RequestBody NutritionEntry entry) {
-        try {
-            return ResponseEntity.ok(nutritionService.createEntry(entry));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<NutritionEntry> createEntry(@Valid @RequestBody NutritionEntry entry) {
+        return ResponseEntity.ok(nutritionService.createEntry(entry));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateEntry(@PathVariable Long id, @RequestBody NutritionEntry entry) {
-        try {
-            return ResponseEntity.ok(nutritionService.updateEntry(id, entry));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<NutritionEntry> updateEntry(@PathVariable Long id, @RequestBody NutritionEntry entry) {
+        return ResponseEntity.ok(nutritionService.updateEntry(id, entry));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteEntry(@PathVariable Long id) {
-        try {
-            nutritionService.deleteEntry(id);
-            return ResponseEntity.ok("Nutrition entry deleted successfully");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<String> deleteEntry(@PathVariable Long id) {
+        nutritionService.deleteEntry(id);
+        return ResponseEntity.ok("Nutrition entry deleted successfully");
     }
 }

@@ -1,6 +1,7 @@
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -29,19 +30,23 @@ public class FitnessGoal {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @NotNull(message = "Goal type is required")
     @Enumerated(EnumType.STRING)
     @Column(name = "goal_type", nullable = false)
     private GoalType goalType;
 
+    @NotNull(message = "Target value is required")
     @Column(name = "target_value", nullable = false, precision = 10, scale = 2)
     private BigDecimal targetValue;
 
     @Column(name = "current_value", precision = 10, scale = 2)
     private BigDecimal currentValue = BigDecimal.ZERO;
 
+    @NotNull(message = "Start date is required")
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
+    @NotNull(message = "Target date is required")
     @Column(name = "target_date", nullable = false)
     private LocalDate targetDate;
 

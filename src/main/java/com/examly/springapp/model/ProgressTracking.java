@@ -2,6 +2,7 @@ package com.examly.springapp.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "progress_tracking")
@@ -31,6 +32,9 @@ public class ProgressTracking {
     @JoinColumn(name = "goal_id")
     private FitnessGoal goal;
 
+    @Column(name = "created_date")
+    private LocalDateTime createdDate = LocalDateTime.now();
+
     public ProgressTracking() {}
 
     public Long getId() { return id; }
@@ -53,4 +57,7 @@ public class ProgressTracking {
 
     public FitnessGoal getGoal() { return goal; }
     public void setGoal(FitnessGoal goal) { this.goal = goal; }
+
+    public LocalDateTime getCreatedDate() { return createdDate; }
+    public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
 }
